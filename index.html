@@ -1,0 +1,235 @@
+<title>ozicxn</title>
+<meta name="claude:search" content="A chaotic meme bio page with cat-faced photos floating around the screen, looping background music, clickable photos that spawn more photos, a rare random jumpscare, a live Discord profile card and links. Similar to a guns.lol or e-girl style link-in-bio page.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+:root{
+  /* layout: full-screen chaos field of floating photos, one glass bio card centered on top */
+  --bg:#07060d; --fg:#f3efe6; --muted:#9b97ad; --accent:#ffd400; --blurple:#5865f2; --card:rgba(14,12,26,.72); --line:rgba(255,212,0,.35);
+  --display:'Bungee',Impact,sans-serif; --body:'Space Grotesk',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;margin:0;background:var(--bg);color:var(--fg);font-family:var(--body);overflow:hidden;
+  background-image:radial-gradient(ellipse at 30% 20%,#2a1650 0,transparent 55%),radial-gradient(ellipse at 80% 90%,#10303a 0,transparent 50%)}
+#bgv{position:fixed;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#000}
+#field{position:fixed;inset:0;overflow:hidden;z-index:1}
+.fly{position:absolute;left:0;top:0;border-radius:10px;cursor:pointer;user-select:none;-webkit-user-drag:none;
+  box-shadow:0 6px 24px rgba(0,0,0,.6);will-change:transform;touch-action:manipulation}
+.fly.pop{animation:pop .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes pop{from{scale:.1;filter:brightness(3)}to{scale:1;filter:none}}
+.flash{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(circle,rgba(255,212,0,.35),transparent 60%);opacity:0}
+.flash.on{animation:fl .25s}
+@keyframes fl{from{opacity:1}to{opacity:0}}
+
+main{position:fixed;inset:0;z-index:3;display:grid;place-items:center;pointer-events:none;
+  padding-block:16px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.card{pointer-events:auto;width:min(380px,100%);background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border:2px solid var(--line);border-radius:18px;padding:22px;display:flex;flex-direction:column;gap:16px;
+  box-shadow:0 0 0 6px rgba(0,0,0,.25),0 20px 60px rgba(0,0,0,.7);transform:rotate(-1.2deg)}
+.who{display:flex;gap:14px;align-items:center;min-width:0}
+.av{position:relative;flex:none;width:78px;height:78px}
+.av img{width:100%;height:100%;border-radius:50%;object-fit:cover;border:3px solid var(--accent);background:#000;display:block}
+.dot{position:absolute;right:0;bottom:2px;width:20px;height:20px;border-radius:50%;border:4px solid #12101f;background:#747f8d}
+.dot.online{background:#23a55a}.dot.idle{background:#f0b232}.dot.dnd{background:#f23f43}
+.nm{min-width:0}
+h1{font-family:var(--display);font-weight:400;font-size:1.7rem;line-height:1;margin:0;color:var(--accent);text-shadow:3px 3px 0 #000;overflow-wrap:anywhere}
+.tag{color:var(--muted);font-size:.9rem;margin-top:4px;overflow-wrap:anywhere}
+.bio{margin:0;font-size:.98rem;line-height:1.45}
+.act{border:1px solid rgba(255,255,255,.12);border-radius:10px;padding:10px 12px;font-size:.88rem;display:flex;flex-direction:column;gap:2px;background:rgba(255,255,255,.04)}
+.act b{font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.act span{overflow-wrap:anywhere}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{flex:1 1 140px;display:flex;align-items:center;justify-content:center;gap:9px;padding:12px 14px;border-radius:10px;border:2px solid #000;font:700 .95rem var(--body);cursor:pointer;color:#fff;text-decoration:none;box-shadow:3px 3px 0 #000;transition:transform .08s,box-shadow .08s}
+.btn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 #000}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 #000}
+.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.btn.dc{background:var(--blurple)}
+.btn.site{background:var(--accent);color:#000}
+.btn svg{width:22px;height:22px;flex:none}
+.resp{font-size:.78rem;color:var(--muted);text-align:center;margin:0;line-height:1.4}.resp b{color:var(--accent);font-weight:600}
+.tip{position:relative}.tip::after{content:attr(data-tip);position:absolute;left:50%;bottom:calc(100% + 8px);translate:-50% 4px;opacity:0;pointer-events:none;white-space:nowrap;font:600 .68rem var(--body);background:#000;color:var(--fg);padding:4px 8px;border-radius:6px;transition:.15s}.tip:hover::after,.tip:focus-visible::after{opacity:1;translate:-50% 0}
+.mute{position:fixed;z-index:5;right:max(12px,env(safe-area-inset-right,0px));top:calc(12px + env(safe-area-inset-top,0px));background:var(--card);color:var(--fg);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font:600 .8rem var(--body);cursor:pointer}
+
+#gate{position:fixed;inset:0;z-index:20;background:#000;display:grid;place-items:center;text-align:center;cursor:pointer;padding:16px}
+#gate button{all:unset;cursor:pointer;font-family:var(--display);font-size:clamp(2rem,9vw,4.5rem);color:var(--accent);text-shadow:4px 4px 0 #5865f2;animation:bob 1.2s ease-in-out infinite}
+#gate small{display:block;margin-top:14px;color:var(--muted);font-family:var(--body);font-size:.85rem;text-shadow:none}
+@keyframes bob{50%{transform:scale(1.06) rotate(-2deg)}}
+
+#scare{position:fixed;inset:0;z-index:30;background:#000;display:none;place-items:center;overflow:hidden}
+#scare.on{display:grid}
+#scare img{width:100vmax;height:100vmax;object-fit:cover;filter:saturate(2.5) contrast(1.6);animation:shake .05s infinite,zoom .6s ease-out}
+@keyframes shake{0%{translate:-14px 8px}25%{translate:12px -10px}50%{translate:-8px -14px}75%{translate:14px 10px}100%{translate:-12px 6px}}
+@keyframes zoom{from{scale:.3}to{scale:1.15}}
+.toast{position:fixed;z-index:25;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));translate:-50% 30px;opacity:0;background:var(--accent);color:#000;font-weight:700;padding:10px 18px;border-radius:10px;border:2px solid #000;box-shadow:3px 3px 0 #000;transition:.25s;pointer-events:none;max-width:90vw}
+.toast.on{translate:-50% 0;opacity:1}
+@media(prefers-reduced-motion:reduce){.card{transform:none}#gate button{animation:none}}
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bungee&family=Space+Grotesk:wght@400;600;700&display=swap">
+
+<div id="gate" role="button" tabindex="0"><div><button type="button">CLICK TO ENTER</button><small>sound on. you have been warned.</small></div></div>
+<video id="bgv" src="bg.mp4" muted loop autoplay playsinline preload="auto"></video>
+<div id="field"></div>
+<div class="flash" id="flash"></div>
+<button class="mute" id="mute" type="button">🔊 music on</button>
+
+<main>
+  <section class="card">
+    <div class="who">
+      <div class="av"><img id="avatar" alt="Discord avatar" src="img/01.jpg"><i class="dot" id="dot"></i></div>
+      <div class="nm"><h1 id="name">ozicxn</h1><div class="tag" id="tag">loading profile…</div></div>
+    </div>
+    <p class="bio">wuw1337 got doxxed by folkteam LOL.</p>
+    <div class="act" id="act"><b>Discord status</b><span id="status">Checking Lanyard…</span></div>
+    <div class="row">
+      <button class="btn dc tip" id="copy" type="button" data-tip="because why not"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028 14.09 14.09 0 0 0 1.226-1.994.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128 10.2 10.2 0 0 0 .372-.292.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.098.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.03zM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418z"/></svg>24ff</button>
+      <a class="btn site" href="https://ozicxn.cc" target="_blank" rel="noopener">ozicxn.cc ↗</a>
+    </div>
+    <p class="resp">Respect to <b>qweqny</b>, <b>uartu</b>, <b>ledas</b>, <b>kiomis</b> and <b>sketlesboi</b> (folkteam)</p>
+  </section>
+</main>
+<div class="toast" id="toast">Copied 24ff</div>
+<div id="scare"><img id="scareImg" alt=""></div>
+<audio id="bgm" src="folk.mp3" loop preload="auto"></audio>
+
+<script>
+const IMGS=Array.from({length:20},(_,i)=>`img/${String(i+1).padStart(2,'0')}.jpg`);
+const DISCORD_ID='294927076983570442';
+const field=document.getElementById('field');
+const MAX=45;
+let items=[],last=performance.now(),entered=false;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const pick=()=>IMGS[Math.floor(Math.random()*IMGS.length)];
+
+function make(src,x,y,vx,vy,pop){
+  const el=document.createElement('img');
+  el.className='fly'+(pop?' pop':'');el.src=src;el.alt='';el.draggable=false;
+  const s=rnd(70,150);
+  const o={el,x,y,vx,vy,s,r:rnd(0,360),vr:rnd(-50,50)};
+  el.style.width=s+'px';el.style.height=s+'px';el.style.objectFit='cover';
+  el.addEventListener('pointerdown',e=>{e.preventDefault();burst(o)});
+  field.appendChild(el);items.push(o);
+  if(items.length>MAX){const g=items.shift();g.el.remove()}
+  return o;
+}
+function burst(o){
+  const cx=o.x+o.s/2,cy=o.y+o.s/2;
+  document.getElementById('flash').classList.remove('on');void flash.offsetWidth;flash.classList.add('on');
+  const n=Math.random()<.3?2:1;
+  for(let i=0;i<n;i++){
+    const a=rnd(0,Math.PI*2),sp=rnd(250,520);
+    make(pick(),cx-40,cy-40,Math.cos(a)*sp,Math.sin(a)*sp,true);
+  }
+  o.vx+=rnd(-200,200);o.vy+=rnd(-200,200);o.vr=rnd(-300,300);
+  sfx(520+Math.random()*400);
+}
+function tick(t){
+  const dt=Math.min(.05,(t-last)/1000);last=t;
+  const W=innerWidth,H=innerHeight;
+  for(const o of items){
+    o.x+=o.vx*dt;o.y+=o.vy*dt;o.r+=o.vr*dt;
+    if(o.x<-o.s*.2){o.x=-o.s*.2;o.vx=Math.abs(o.vx)}
+    if(o.x>W-o.s*.8){o.x=W-o.s*.8;o.vx=-Math.abs(o.vx)}
+    if(o.y<-o.s*.2){o.y=-o.s*.2;o.vy=Math.abs(o.vy)}
+    if(o.y>H-o.s*.8){o.y=H-o.s*.8;o.vy=-Math.abs(o.vy)}
+    const sp=Math.hypot(o.vx,o.vy);
+    if(sp>130){o.vx*=1-1.2*dt;o.vy*=1-1.2*dt}
+    if(Math.abs(o.vr)>60)o.vr*=1-1.5*dt;
+    o.el.style.transform=`translate(${o.x}px,${o.y}px) rotate(${o.r}deg)`;
+  }
+  requestAnimationFrame(tick);
+}
+for(let i=0;i<14;i++){const a=rnd(0,6.28),sp=rnd(40,110);make(IMGS[i%IMGS.length],rnd(0,innerWidth-100),rnd(0,innerHeight-100),Math.cos(a)*sp,Math.sin(a)*sp,false)}
+requestAnimationFrame(tick);
+
+/* audio */
+const bgm=document.getElementById('bgm');bgm.loop=true;
+let ac;
+function ctx(){if(!ac){try{ac=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}return ac}
+function sfx(f){const c=ctx();if(!c)return;const o=c.createOscillator(),g=c.createGain();o.type='square';o.frequency.setValueAtTime(f,c.currentTime);o.frequency.exponentialRampToValueAtTime(f*2,c.currentTime+.08);g.gain.setValueAtTime(.08,c.currentTime);g.gain.exponentialRampToValueAtTime(.001,c.currentTime+.12);o.connect(g).connect(c.destination);o.start();o.stop(c.currentTime+.13)}
+function scream(){
+  const c=ctx();if(!c)return;
+  const m=c.createGain();m.gain.value=.9;
+  const d=c.createWaveShaper();const cv=new Float32Array(256);for(let i=0;i<256;i++){const x=i/128-1;cv[i]=Math.tanh(x*8)}d.curve=cv;
+  d.connect(m).connect(c.destination);
+  [180,267,401,613].forEach((f,i)=>{const o=c.createOscillator();o.type='sawtooth';o.frequency.setValueAtTime(f,c.currentTime);o.frequency.linearRampToValueAtTime(f*2.6,c.currentTime+.5);o.frequency.linearRampToValueAtTime(f*1.4,c.currentTime+1.2);o.connect(d);o.start();o.stop(c.currentTime+1.3)});
+  const b=c.createBuffer(1,c.sampleRate*1.3,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=(Math.random()*2-1)*(1-i/a.length);
+  const n=c.createBufferSource();n.buffer=b;n.connect(d);n.start();
+  m.gain.setValueAtTime(.9,c.currentTime+1);m.gain.linearRampToValueAtTime(0,c.currentTime+1.3);
+}
+const gate=document.getElementById('gate');
+function enter(){
+  if(entered)return;entered=true;gate.remove();bgv.play().catch(()=>{});
+  ctx()?.resume?.();
+  bgm.volume=.7;bgm.play().catch(()=>{});
+}
+gate.addEventListener('click',enter);
+gate.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' ')enter()});
+const muteBtn=document.getElementById('mute');
+muteBtn.onclick=()=>{bgm.muted=!bgm.muted;muteBtn.textContent=bgm.muted?'🔇 music off':'🔊 music on'};
+/* loop forever, even if the browser ends or stalls it */
+bgm.addEventListener('ended',()=>{bgm.currentTime=0;bgm.play().catch(()=>{})});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&entered&&bgm.paused)bgm.play().catch(()=>{})});
+
+/* jumpscare: 1/200 chance every second */
+const scare=document.getElementById('scare'),scareImg=document.getElementById('scareImg');
+setInterval(()=>{
+  if(!entered||scare.classList.contains('on'))return;
+  if(Math.random()<1/200){
+    scareImg.src=pick();scare.classList.add('on');scream();
+    bgm.volume=.15;
+    setTimeout(()=>{scare.classList.remove('on');bgm.volume=.7},1400);
+  }
+},1000);
+
+/* copy */
+const toast=document.getElementById('toast');
+function say(t){toast.textContent=t;toast.classList.add('on');setTimeout(()=>toast.classList.remove('on'),1600)}
+document.getElementById('copy').onclick=async()=>{
+  const t='24ff';
+  try{await navigator.clipboard.writeText(t);say('Copied 24ff')}
+  catch(e){
+    const ta=document.createElement('textarea');ta.value=t;document.body.appendChild(ta);ta.select();
+    try{document.execCommand('copy');say('Copied 24ff')}catch(_){say('Username: 24ff')}
+    ta.remove();
+  }
+};
+
+/* Lanyard */
+const $=id=>document.getElementById(id);
+function render(d){
+  const u=d.discord_user;
+  $('name').textContent=u.global_name||u.username;
+  $('tag').textContent='@'+u.username;
+  if(u.avatar)$('avatar').src=`https://cdn.discordapp.com/avatars/${u.id}/${u.avatar}.${u.avatar.startsWith('a_')?'gif':'png'}?size=256`;
+  $('avatar').onerror=function(){this.onerror=null;this.src='img/01.jpg'};
+  $('dot').className='dot '+(d.discord_status==='offline'?'':d.discord_status);
+  const lines=[];
+  (d.activities||[]).forEach(a=>{
+    if(a.type===4)lines.push((a.emoji?.name?a.emoji.name+' ':'')+(a.state||''));
+    else if(a.type===2||a.name==='Spotify')lines.push('🎧 '+(a.details||a.name)+(a.state?' – '+a.state:''));
+    else lines.push((a.type===0?'Playing ':'')+a.name+(a.details?' · '+a.details:''));
+  });
+  $('status').textContent=lines.filter(Boolean).join('  |  ')||({online:'Online',idle:'Idle',dnd:'Do not disturb',offline:'Offline'})[d.discord_status];
+}
+async function lan(){
+  try{
+    const r=await fetch('https://api.lanyard.rest/v1/users/'+DISCORD_ID);
+    const j=await r.json();
+    if(j.success)render(j.data);else throw 0;
+  }catch(e){
+    $('status').textContent='Offline (Lanyard not reachable)';$('tag').textContent='@24ff';
+  }
+}
+lan();setInterval(lan,15000);
+
+/* lock: no right-click menu, no selection, block devtools shortcuts */
+addEventListener('contextmenu',e=>e.preventDefault());
+addEventListener('selectstart',e=>e.preventDefault());
+addEventListener('dragstart',e=>e.preventDefault());
+addEventListener('keydown',e=>{
+  const k=e.key.toLowerCase();
+  if(e.key==='F12'||((e.ctrlKey||e.metaKey)&&(k==='u'||k==='s'||(e.shiftKey&&['i','j','c'].includes(k))))||(e.metaKey&&e.altKey&&['i','j','c','u'].includes(k))){e.preventDefault();e.stopPropagation()}
+},true);
+</script>
